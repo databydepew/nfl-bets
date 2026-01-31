@@ -27,31 +27,27 @@ def calculate_implied_probability(american_odds: float) -> float:
         return (abs(american_odds) / (abs(american_odds) + 100)) * 100
 
 
-def calculate_payout(stake: float, american_odds: float) -> float:
+def calculate_payout(wager: float, odds: int, won: bool) -> float:
     """
-    Calculate total payout (stake + winnings) for a winning bet.
+    Calculate profit/loss for a bet.
 
     Args:
-        stake: Amount wagered
-        american_odds: American odds format (e.g., -110, +150)
+        wager: Amount wagered
+        odds: American odds
+        won: True if bet won, False if lost
 
     Returns:
-        Total payout including original stake
-
-    Example:
-        >>> calculate_payout(100, 150)
-        250.0
-        >>> calculate_payout(110, -110)
-        210.0
+        Profit if won (positive), loss if lost (negative)
     """
-    if american_odds > 0:
-        # Positive odds: winnings = stake * (odds / 100)
-        winnings = stake * (american_odds / 100)
-    else:
-        # Negative odds: winnings = stake * (100 / |odds|)
-        winnings = stake * (100 / abs(american_odds))
+    if not won:
+        return -wager
 
-    return stake + winnings
+    if odds < 0:
+        # Negative odds: profit = wager / (|odds| / 100)
+        return wager * (100 / abs(odds))
+    else:
+        # Positive odds: profit = wager * (odds / 100)
+        return wager * (odds / 100)
 
 
 def calculate_expected_value(stake: float, american_odds: float, win_probability: float) -> float:
@@ -74,11 +70,10 @@ def calculate_expected_value(stake: float, american_odds: float, win_probability
     win_prob = win_probability / 100
     lose_prob = 1 - win_prob
 
-    # Calculate payout for a win
-    payout = calculate_payout(stake, american_odds)
+    # Calculate profit for a win
+    profit_if_win = calculate_payout(stake, american_odds, won=True)
 
     # EV = (win_probability * profit) - (lose_probability * stake)
-    profit = payout - stake
-    ev = (win_prob * profit) - (lose_prob * stake)
+    ev = (win_prob * profit_if_win) - (lose_prob * stake)
 
     return ev

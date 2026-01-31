@@ -32,20 +32,20 @@ class TestImpliedProbability:
 class TestPayout:
     """Tests for calculate_payout function."""
 
-    def test_positive_odds_payout(self):
-        """Test payout calculation for positive odds."""
-        result = calculate_payout(100, 150)
-        assert result == pytest.approx(250.0, rel=1e-2)
+    def test_payout_negative_odds_win(self):
+        """Test profit calculation for winning bet with negative odds"""
+        result = calculate_payout(wager=100, odds=-113, won=True)
+        assert abs(result - 88.50) < 0.01
 
-    def test_negative_odds_payout(self):
-        """Test payout calculation for negative odds."""
-        result = calculate_payout(110, -110)
-        assert result == pytest.approx(210.0, rel=1e-2)
+    def test_payout_positive_odds_win(self):
+        """Test profit calculation for winning bet with positive odds"""
+        result = calculate_payout(wager=1, odds=3000, won=True)
+        assert abs(result - 30.0) < 0.01
 
-    def test_even_odds_payout(self):
-        """Test payout for even odds (+100)."""
-        result = calculate_payout(100, 100)
-        assert result == pytest.approx(200.0, rel=1e-2)
+    def test_payout_loss(self):
+        """Test payout for losing bet (always loses wager)"""
+        result = calculate_payout(wager=100, odds=-113, won=False)
+        assert result == -100.0
 
 
 class TestExpectedValue:
