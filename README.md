@@ -5,8 +5,11 @@ Interactive Streamlit app for analyzing betting strategies with customizable odd
 ## Setup
 
 ```bash
+# Install dependencies
 pip install -r requirements.txt
-streamlit run app.py
+
+# Run the application (coming soon)
+# streamlit run app.py
 ```
 
 ## Usage
@@ -15,7 +18,7 @@ streamlit run app.py
 2. **Scenarios Tab**: Explore win/loss outcomes
 3. **Results Analysis Tab**: View statistical breakdowns and visualizations
 
-## Features
+## Planned Features
 
 - Pre-loaded Super Bowl 60 bets
 - Customizable odds (-500 to +5000)
